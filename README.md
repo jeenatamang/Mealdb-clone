@@ -1,4 +1,4 @@
-#React MealDB App 🍽️
+## React MealDB App 
 
 A responsive recipe web application built with React, Tailwind CSS, and Axios using TheMealDB API.
 
