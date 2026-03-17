@@ -2,38 +2,21 @@ import React from "react";
 import axios from "axios";
 import { useState, useEffect} from "react";
 import {useNavigate} from "react-router-dom";
+import { useAPIhooks } from "../hooks/APIhooks";
 
 const Ingredients = () => {
-    const [Text, setText] = useState([]);
-    const [error, setError]= useState(null);
-    const [Loading, setLoading]= useState(false);
-    const nav= useNavigate();
-    const fetchData= async () => {
-        try {
-            setLoading(true);
-            const res= await axios.get("https://www.themealdb.com/api/json/v1/1/list.php?i=list");
-            console.log(res);
-            setText(res.data.meals);}
-            catch(error){
-                setError(error)
-                    console.error("Error fetching data:error");}
-                    finally {
-                        setLoading(false);
-                    }
-    };
-    useEffect (() => {
-        fetchData();
-    }, []);
+    const [text, loading, error] = useAPIhooks("https://www.themealdb.com/api/json/v1/1/list.php?i=list");
+    
     if(error){
         return <div>error: {error.message}</div>;
     }
-    if(Loading){
+    if(loading){
         return <div>Loading...</div>
     }
-    console.log("data", Text);
+    console.log("data", text);
     return(
         <div className="flex flex-wrap gap-6 p-6 justify-center">
-            {Text.slice(0,15).map((item,index) =>
+            {text.slice(0,14).map((item,index) =>
             <div key={index} className="text-center" onClick={() => nav(`/categories/${item.strCategory}`)}>
                 <img 
                 src={item.strThumb}
