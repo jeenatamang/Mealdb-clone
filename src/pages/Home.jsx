@@ -5,6 +5,7 @@ import LatestMeals from "./LatestMeals.jsx";
 import RandomMeals from "./RandomMeals.jsx";
 import Ingredients from "./Ingredients.jsx";
 import Country from "./Country.jsx";
+import Name from "./Name.jsx";
   
 const Home = () => {
   return (
@@ -90,14 +91,19 @@ const Home = () => {
       <div>  
         <Ingredients />
       </div>
+      
       <div>
         <img src="src/assets/separator.jpg" className="w-280"></img>
       </div>
+      <div className="mb-4 mt-2 text-center">
       <div>
-        <h1 className="text-2xl font-semibold mt-2">Browse Country</h1>
+        <h1 className="text-xl font-semibold mt-2">Browse Country</h1>
       </div>
-      <div>
         <Country />
+      <div>
+        <h1 className="text-xl font-semibold mt-2">Browse by Name</h1>
+      </div>
+        <Name />
       </div>
     </main>
   );

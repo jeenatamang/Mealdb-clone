@@ -7,6 +7,8 @@ import Mainlayout from './Component/Mainlayout.jsx';
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import CountryMeals from "./pages/CountryMeals";
+import Categories from "./pages/Categories.jsx";
+import CategoryDescription from "./pages/CategoryDescription.jsx";
 
 
 
@@ -19,7 +21,9 @@ function App() {
         <Route path="/" element={<Mainlayout />}>
         <Route index element={<Home />}  />
         <Route path="/api" element={<API />} />
+        <Route path="/categories/:name" element={<Categories />} />
         <Route path="/country/:area" element={<CountryMeals />} />
+        <Route path="/category-description/:id" element={<CategoryDescription />} />
         </Route>
       </Routes>
     </div>
